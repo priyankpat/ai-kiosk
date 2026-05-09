@@ -1,0 +1,49 @@
+# Build artifacts
+bin/
+obj/
+dist/
+build/
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.lib
+*.pdb
+
+# Models (large, not tracked)
+models/
+!models/.gitkeep
+
+# Captures (runtime output)
+captures/
+!captures/.gitkeep
+
+# IDE
+.vs/
+.vscode/
+*.sln.DotSettings
+*.user
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+Makefile
+*.cmake
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Agentic framework — runtime state (never commit)
+.agent-state/locks/
+.agent-state/registry.json
+.agent-state/reports/
+/tmp/agent-prompt-*.txt
+

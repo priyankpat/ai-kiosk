@@ -1,0 +1,116 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-05-09T01:12:13Z",
+  "tasks": [
+    {
+      "id": "sticker-research-best-practices",
+      "description": "Research Snapchat, Instagram, TikTok sticker systems. Document best practices, UI patterns, performance optimizations, asset formats.",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "RESEARCH_STICKER_SYSTEMS.md"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T01:12:13Z",
+      "updated_at": "2026-05-09T01:12:13Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "research-mediapipe-cpp",
+      "description": "Research MediaPipe C++ library. How to integrate face landmarks, hand detection, performance characteristics. Document API and integration patterns.",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "RESEARCH_MEDIAPIPE_CPP.md"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T01:12:13Z",
+      "updated_at": "2026-05-09T01:12:13Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "design-cpp-landmarks",
+      "description": "Design C++ side: expose MediaPipe face/hand landmarks from DLL. Stream landmarks to C# via new P/Invoke interface. Document data format and performance impact.",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/InferenceEngine/include/landmarks_export.h|DESIGN_CPP_LANDMARKS.md"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T01:12:13Z",
+      "updated_at": "2026-05-09T01:12:13Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "design-csharp-stickers",
+      "description": "Design C# sticker system in Unity: StickerManager, StickerRenderer, sticker data structures. Plan face tracking, hand tracking, animation system.",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "DESIGN_CSHARP_STICKERS.md|src/Kiosk/Assets/Scripts/StickerManager.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T01:12:13Z",
+      "updated_at": "2026-05-09T01:12:13Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "design-asset-pipeline",
+      "description": "Design asset pipeline for stickers: format, organization, import process. Plan PhotoBooth integration: save stickers with captures, sticker UI in capture flow.",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "DESIGN_ASSET_PIPELINE.md|PHOTOBOOTH_STICKER_INTEGRATION.md"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T01:12:13Z",
+      "updated_at": "2026-05-09T01:12:13Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    }
+  ]
+}
