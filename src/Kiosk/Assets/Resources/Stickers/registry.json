@@ -1,0 +1,92 @@
+{
+  "stickers": [
+    {
+      "id": "sticker-heart-01",
+      "name": "Heart",
+      "category": "love",
+      "tags": ["heart", "love", "pink", "cute"],
+      "width": 128,
+      "height": 128,
+      "defaultScale": 1.0,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "sticker-star-01",
+      "name": "Star",
+      "category": "celebration",
+      "tags": ["star", "sparkle", "shine", "magic"],
+      "width": 128,
+      "height": 128,
+      "defaultScale": 1.0,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "sticker-smile-01",
+      "name": "Smile",
+      "category": "emoji",
+      "tags": ["emoji", "happy", "face", "smile"],
+      "width": 128,
+      "height": 128,
+      "defaultScale": 0.8,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "sticker-flower-01",
+      "name": "Flower",
+      "category": "nature",
+      "tags": ["flower", "bloom", "garden", "spring"],
+      "width": 128,
+      "height": 128,
+      "defaultScale": 1.0,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "sticker-butterfly-01",
+      "name": "Butterfly",
+      "category": "nature",
+      "tags": ["butterfly", "insect", "flutter", "wings"],
+      "width": 128,
+      "height": 128,
+      "defaultScale": 0.9,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "sticker-crown-01",
+      "name": "Crown",
+      "category": "royal",
+      "tags": ["crown", "queen", "king", "royal"],
+      "width": 128,
+      "height": 128,
+      "defaultScale": 1.0,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "sticker-music-01",
+      "name": "Music Note",
+      "category": "music",
+      "tags": ["music", "note", "sound", "melody"],
+      "width": 128,
+      "height": 128,
+      "defaultScale": 0.85,
+      "flipX": false,
+      "flipY": false
+    },
+    {
+      "id": "sticker-rainbow-01",
+      "name": "Rainbow",
+      "category": "weather",
+      "tags": ["rainbow", "colorful", "bright", "happy"],
+      "width": 128,
+      "height": 128,
+      "defaultScale": 1.1,
+      "flipX": false,
+      "flipY": false
+    }
+  ]
+}

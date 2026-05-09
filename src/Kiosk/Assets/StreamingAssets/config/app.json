@@ -1,0 +1,12 @@
+{
+  "targetFPS": 30,
+  "idleTimeoutSeconds": 60.0,
+  "displayWidth": 1920,
+  "displayHeight": 1080,
+  "secondaryDisplayIndex": 1,
+  "eventName": "Wedding Photo Booth",
+  "capturesDirectory": "captures",
+  "enablePrinting": false,
+  "maxStickersPerPhoto": 8,
+  "mockMode": true
+}

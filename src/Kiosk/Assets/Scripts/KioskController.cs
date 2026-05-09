@@ -17,6 +17,8 @@ public class KioskController : MonoBehaviour
     [SerializeField] private Button prevFilterButton;
     [SerializeField] private Button captureButton;
 
+    private IInferenceService inferenceService;
+
     private enum AppMode
     {
         LiveFilter,
@@ -38,6 +40,14 @@ public class KioskController : MonoBehaviour
 
     private void Start()
     {
+        // Get inference service from ServiceLocator (will be MockInferenceService or real InferenceService)
+        inferenceService = ServiceLocator.Get<IInferenceService>();
+        if (inferenceService == null)
+        {
+            Debug.LogError("KioskController: IInferenceService not registered in ServiceLocator!");
+            return;
+        }
+
         // Initialize inference service
         if (!InitializeInference())
         {
@@ -51,9 +61,9 @@ public class KioskController : MonoBehaviour
             cameraCapture.OnFrameCaptured += OnFrameCaptured;
         }
 
-        if (InferenceService.Instance != null)
+        if (inferenceService != null)
         {
-            InferenceService.Instance.OnError += DisplayError;
+            inferenceService.OnError += DisplayError;
         }
 
         if (FilterManager.Instance != null)
@@ -89,10 +99,10 @@ public class KioskController : MonoBehaviour
             cameraCapture.OnFrameCaptured -= OnFrameCaptured;
         }
 
-        if (InferenceService.Instance != null)
+        if (inferenceService != null)
         {
-            InferenceService.Instance.OnError -= DisplayError;
-            InferenceService.Instance.Shutdown();
+            inferenceService.OnError -= DisplayError;
+            inferenceService.Shutdown();
         }
 
         if (FilterManager.Instance != null)
@@ -106,13 +116,13 @@ public class KioskController : MonoBehaviour
     /// </summary>
     private bool InitializeInference()
     {
-        if (InferenceService.Instance == null)
+        if (inferenceService == null)
         {
-            Debug.LogError("InferenceService not found in scene!");
+            Debug.LogError("IInferenceService not available!");
             return false;
         }
 
-        if (!InferenceService.Instance.Initialize(configPath, initialFilterId))
+        if (!inferenceService.Initialize(configPath, initialFilterId))
         {
             return false;
         }
@@ -140,9 +150,9 @@ public class KioskController : MonoBehaviour
         isProcessing = true;
 
         // Process frame through inference engine
-        if (InferenceService.Instance != null)
+        if (inferenceService != null)
         {
-            InferenceService.Instance.ProcessFrame(frameData);
+            inferenceService.ProcessFrame(frameData);
         }
 
         isProcessing = false;
@@ -228,9 +238,9 @@ public class KioskController : MonoBehaviour
     private void Update()
     {
         // Update status text
-        if (statusText != null && InferenceService.Instance != null)
+        if (statusText != null && inferenceService != null)
         {
-            string status = InferenceService.Instance.GetStatus();
+            string status = inferenceService.GetStatus();
             statusText.text = $"Mode: {currentMode} | {status}";
         }
 
@@ -258,6 +268,18 @@ public class KioskController : MonoBehaviour
 
     private void UpdateUI()
     {
-        // TODO: Update UI visibility based on mode
+        // Show/hide UI elements based on current mode
+        switch (currentMode)
+        {
+            case AppMode.LiveFilter:
+                if (statusText != null) statusText.text = "Mode: Live Filter";
+                break;
+            case AppMode.PhotoBooth:
+                if (statusText != null) statusText.text = "Mode: PhotoBooth";
+                break;
+            case AppMode.GuestWall:
+                if (statusText != null) statusText.text = "Mode: Guest Wall";
+                break;
+        }
     }
 }

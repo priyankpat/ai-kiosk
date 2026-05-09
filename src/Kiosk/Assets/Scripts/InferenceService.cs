@@ -6,7 +6,7 @@ using UnityEngine;
 /// Service for communicating with the InferenceEngine.dll C++ backend.
 /// Wraps P/Invoke calls and manages the inference pipeline lifecycle.
 /// </summary>
-public class InferenceService : MonoBehaviour
+public class InferenceService : MonoBehaviour, IInferenceService
 {
     // P/Invoke declarations for InferenceEngine.dll
     private const string DLL_NAME = "InferenceEngine";

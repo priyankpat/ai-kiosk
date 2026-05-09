@@ -164,7 +164,7 @@
 ### Option 1: Get Engines Now (Recommended if Windows + GPU ready)
 ```powershell
 # On Windows machine with CUDA + TensorRT installed
-cd projects/ai-girl
+cd projects/ai-kiosk
 
 # Download models (~30-60 min)
 python scripts/download_models.py  # (need to create this)

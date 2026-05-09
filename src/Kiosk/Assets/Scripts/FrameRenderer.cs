@@ -28,19 +28,32 @@ public class FrameRenderer : MonoBehaviour
             displayImage.texture = frameTexture;
         }
 
-        // Subscribe to inference service
-        if (InferenceService.Instance != null)
+        // Subscribe to inference service (from ServiceLocator or singleton)
+        IInferenceService inferenceService = ServiceLocator.Get<IInferenceService>();
+        if (inferenceService == null)
         {
-            InferenceService.Instance.OnFrameProcessed += OnFrameProcessed;
+            // Fallback to singleton if ServiceLocator not initialized yet
+            inferenceService = InferenceService.Instance;
+        }
+
+        if (inferenceService != null)
+        {
+            inferenceService.OnFrameProcessed += OnFrameProcessed;
         }
     }
 
     private void OnDestroy()
     {
         // Unsubscribe
-        if (InferenceService.Instance != null)
+        IInferenceService inferenceService = ServiceLocator.Get<IInferenceService>();
+        if (inferenceService == null && InferenceService.Instance != null)
         {
-            InferenceService.Instance.OnFrameProcessed -= OnFrameProcessed;
+            inferenceService = InferenceService.Instance;
+        }
+
+        if (inferenceService != null)
+        {
+            inferenceService.OnFrameProcessed -= OnFrameProcessed;
         }
 
         // Clean up texture

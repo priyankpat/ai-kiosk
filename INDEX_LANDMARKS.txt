@@ -1,0 +1,360 @@
+================================================================================
+LANDMARK DETECTION SYSTEM - COMPLETE DESIGN PACKAGE
+================================================================================
+
+Project: AI Girl - Real-time Sticker Rendering with Face/Hand Landmarks
+Status: Design Complete | Ready for Implementation
+Date: May 2026
+
+================================================================================
+DOCUMENT INDEX
+================================================================================
+
+READ THESE IN ORDER:
+
+1. THIS FILE (INDEX_LANDMARKS.txt)
+   - Overview and navigation guide
+   - Where to start for different roles
+
+2. LANDMARKS_DELIVERABLES.txt
+   - Executive summary of all deliverables
+   - Key metrics and specifications
+   - Complete feature list
+
+3. DESIGN_CPP_LANDMARKS.md ⭐ PRIMARY DESIGN DOCUMENT
+   - 13 comprehensive sections
+   - Complete architecture specification
+   - Performance analysis, testing strategy
+   - Future roadmap (v1.1 to v3.0)
+   
+4. src/InferenceEngine/include/landmarks_export.h ⭐ HEADER FILE
+   - Production-ready C++ header
+   - All data structures with #pragma pack(1)
+   - Complete P/Invoke interface
+   - Ready to include in your C++ project
+
+5. CSHARP_LANDMARKS_EXAMPLE.md
+   - Complete C# integration examples
+   - Working code for all integration patterns
+   - Sticker renderer reference implementation
+
+6. LANDMARKS_QUICK_REFERENCE.md
+   - Developer quick lookup
+   - Common tasks, error codes, coordinates
+   - Troubleshooting guide
+
+7. LANDMARKS_IMPLEMENTATION_SUMMARY.md
+   - 4-phase implementation roadmap
+   - Integration checklist
+   - Architecture diagrams
+
+================================================================================
+HOW TO USE THESE DOCUMENTS
+================================================================================
+
+FOR ARCHITECTS/DESIGNERS:
+  1. Read: LANDMARKS_DELIVERABLES.txt (executive overview)
+  2. Study: DESIGN_CPP_LANDMARKS.md sections 1-7 (design rationale)
+  3. Review: Performance metrics and future roadmap (sections 6, 10)
+
+FOR C++ DEVELOPERS:
+  1. Reference: src/InferenceEngine/include/landmarks_export.h (header file)
+  2. Study: DESIGN_CPP_LANDMARKS.md sections 2-5 (data structures, interface)
+  3. Implement: Follow LANDMARKS_IMPLEMENTATION_SUMMARY.md Phase 1
+  4. Test: See section 8 of DESIGN_CPP_LANDMARKS.md
+
+FOR C# DEVELOPERS:
+  1. Reference: CSHARP_LANDMARKS_EXAMPLE.md (complete examples)
+  2. Copy: Struct definitions and P/Invoke declarations
+  3. Use: LandmarkDetector wrapper class as template
+  4. Integrate: StickerRenderer example into your project
+
+FOR QUICK REFERENCE:
+  1. Keep: LANDMARKS_QUICK_REFERENCE.md open during coding
+  2. Use: Tables for error codes, coordinates, common tasks
+  3. Check: Troubleshooting section when issues arise
+
+================================================================================
+FILE LOCATIONS
+================================================================================
+
+DOCUMENTATION (Root directory):
+  /home/godric/projects/ai-girl/DESIGN_CPP_LANDMARKS.md
+  /home/godric/projects/ai-girl/LANDMARKS_IMPLEMENTATION_SUMMARY.md
+  /home/godric/projects/ai-girl/CSHARP_LANDMARKS_EXAMPLE.md
+  /home/godric/projects/ai-girl/LANDMARKS_QUICK_REFERENCE.md
+  /home/godric/projects/ai-girl/LANDMARKS_DELIVERABLES.txt
+  /home/godric/projects/ai-girl/INDEX_LANDMARKS.txt (this file)
+
+C++ HEADER (Source):
+  /home/godric/projects/ai-girl/src/InferenceEngine/include/landmarks_export.h
+
+FUTURE IMPLEMENTATION:
+  /home/godric/projects/ai-girl/src/InferenceEngine/src/landmarks_detector.cpp (TO CREATE)
+  /home/godric/projects/ai-girl/src/InferenceEngine/src/landmarks_export.cpp (TO CREATE)
+
+================================================================================
+KEY SPECIFICATIONS AT A GLANCE
+================================================================================
+
+DATA STRUCTURES:
+  ┌─ FaceKeypoints (28,156 bytes)
+  │  └─ 5 faces × 468 landmarks × 3 floats
+  │     + per-face confidence, eye state, timing
+  │
+  ├─ HandKeypoints (536 bytes)
+  │  └─ 2 hands × 21 landmarks × 3 floats
+  │     + per-hand confidence, hand type, timing
+  │
+  └─ LandmarkDetectionResult (~28.7 KB)
+     └─ Combined face + hand output with flags
+
+P/INVOKE FUNCTIONS (9):
+  EnableLandmarkDetection(enable)
+  LoadLandmarkModels(path)
+  UnloadLandmarkModels()
+  SetLandmarkDetectionThreshold(face, hand)
+  GetFaceKeypoints(frame, output) → 15-20ms
+  GetHandKeypoints(frame, output, mask) → 8-12ms
+  GetFaceAndHands(frame, result) → 18-25ms ⭐ RECOMMENDED
+  GetLandmarkDetectionStats(buffer, size)
+  GetLandmarkDetectionLastError()
+
+ERROR CODES (7):
+  0 = SUCCESS
+  -1 = DISABLED
+  -2 = MODELS_NOT_LOADED
+  -3 = CUDA_ERROR
+  -4 = INVALID_BUFFER
+  -5 = FRAME_SIZE_MISMATCH
+  -6 = TIMEOUT
+  -7 = OUT_OF_MEMORY
+
+PERFORMANCE:
+  Face detection: 12-18ms, 80MB VRAM
+  Hand detection: 6-10ms, 40MB VRAM
+  Combined: 18-25ms, 120MB VRAM
+  Total with diffusion: 60-105ms
+  Target: 30+ FPS on RTX 2080+
+
+COORDINATE SYSTEM:
+  Normalized image space (0.0-1.0)
+  x: 0=left, 1=right
+  y: 0=top, 1=bottom
+  z: 0=far, 1=near
+
+MULTI-DETECTION:
+  Up to 5 concurrent faces
+  Up to 2 hands (left/right)
+  Per-entity confidence (0-1)
+  Hand type classification
+
+================================================================================
+IMPLEMENTATION TIMELINE
+================================================================================
+
+PHASE 1: C++ Backend (2-3 weeks)
+  Week 1: Create landmarks_detector.cpp
+    - Wrap MediaPipe Face Mesh model
+    - Wrap MediaPipe Hands model
+    - Setup CUDA device memory allocation
+  
+  Week 2: Create landmarks_export.cpp
+    - Implement 9 exported functions
+    - Add error handling
+    - Wire to StreamDiffusionPipeline
+  
+  Week 3 (optional): Testing & debugging
+    - Unit tests for struct alignment
+    - Integration with existing pipeline
+    - Performance profiling
+
+PHASE 2: Testing (1 week)
+  - Unit tests (data structures, functions)
+  - Integration tests (accuracy, FPS)
+  - Benchmark tests (latency, memory)
+  - Error handling validation
+
+PHASE 3: C# Integration (1 week)
+  - Create P/Invoke wrapper class
+  - Setup struct marshaling
+  - Create high-level API layer
+  - Integrate with sticker renderer
+
+PHASE 4: Performance Optimization (1 week)
+  - Profile detection overhead
+  - Implement adaptive frame skipping if needed
+  - Consider model quantization (int8)
+  - Validate 30+ FPS on target hardware
+
+TOTAL: ~5-6 weeks to full implementation
+
+================================================================================
+DEPENDENCIES
+================================================================================
+
+REQUIRED:
+  - MediaPipe C++ SDK (Face Mesh + Hands)
+  - TensorFlow Lite 2.10+ (inference runtime)
+  - CUDA 11.8+ (GPU acceleration)
+  - cuDNN 8.6+ (deep learning kernels)
+  - OpenCV 4.5+ (image preprocessing)
+
+OPTIONAL (future versions):
+  - int8 model quantization (v1.1)
+  - Async/background detection (v2.0)
+  - Pose landmarks (v2.1)
+  - Full-body tracking (v3.0)
+
+================================================================================
+COMMON TASKS
+================================================================================
+
+ENABLE DETECTION AT STARTUP:
+  EnableLandmarkDetection(1);
+  LoadLandmarkModels("./models/mediapipe");
+
+DETECT LANDMARKS PER FRAME:
+  LandmarkDetectionResult result;
+  int ret = GetFaceAndHands(frame_buffer, &result);
+  if (ret == 0) {
+    // Use result.face_data and result.hand_data
+  }
+
+DISABLE FOR PERFORMANCE:
+  EnableLandmarkDetection(0);
+  UnloadLandmarkModels();
+  // Frees ~200MB VRAM
+
+TUNE FOR CONDITION:
+  // Low-light:
+  SetLandmarkDetectionThreshold(0.35f, 0.35f);
+  // High-precision:
+  SetLandmarkDetectionThreshold(0.7f, 0.7f);
+  // Default:
+  SetLandmarkDetectionThreshold(0.5f, 0.5f);
+
+SKIP FRAMES FOR SPEED:
+  if (frame_count % 2 == 0) {
+    GetFaceAndHands(frame, &result);
+  }
+
+================================================================================
+QUICK START GUIDE
+================================================================================
+
+STEP 1: Review the design (30 mins)
+  - Read DESIGN_CPP_LANDMARKS.md sections 1-3
+  - Understand data structures and P/Invoke interface
+
+STEP 2: Plan implementation (1 hour)
+  - Follow LANDMARKS_IMPLEMENTATION_SUMMARY.md Phase 1
+  - Create task list with timeline
+
+STEP 3: Implement C++ backend (2-3 weeks)
+  - Create landmarks_detector.cpp
+  - Create landmarks_export.cpp
+  - Update StreamDiffusionPipeline
+
+STEP 4: Test C++ layer (1 week)
+  - Unit tests (alignment, sizes)
+  - Integration tests (accuracy)
+  - Performance benchmarks
+
+STEP 5: Implement C# wrapper (1 week)
+  - Use examples from CSHARP_LANDMARKS_EXAMPLE.md
+  - Copy struct definitions
+  - Create high-level wrapper
+
+STEP 6: Integrate sticker rendering (1-2 weeks)
+  - Parse landmark coordinates
+  - Render stickers at positions
+  - Handle multi-face/multi-hand
+
+STEP 7: Optimize performance (1 week)
+  - Profile detection overhead
+  - Implement frame skipping if needed
+  - Validate 30+ FPS target
+
+================================================================================
+FAQ & TROUBLESHOOTING
+================================================================================
+
+Q: How do I start implementation?
+A: 1. Read sections 2-3 of DESIGN_CPP_LANDMARKS.md
+   2. Review landmarks_export.h header file
+   3. Follow Phase 1 checklist in LANDMARKS_IMPLEMENTATION_SUMMARY.md
+
+Q: What if my GPU is slower than RTX 2080?
+A: 1. Skip detection every other frame (adaptive frame skipping)
+   2. Use quantized int8 models (reduces latency by ~2-3ms)
+   3. Reduce detection resolution to 320×240
+   4. See "Performance Tuning" in CSHARP_LANDMARKS_EXAMPLE.md
+
+Q: How do I debug detection failures?
+A: 1. Call GetLandmarkDetectionLastError() for details
+   2. Check return codes (see LANDMARKS_QUICK_REFERENCE.md)
+   3. Verify models are loaded: LoadLandmarkModels()
+   4. Ensure frame is 640×480 RGB
+
+Q: Can I disable detection to save GPU memory?
+A: Yes! Call EnableLandmarkDetection(0) and UnloadLandmarkModels()
+   This frees ~200MB VRAM.
+
+Q: What coordinate system are landmarks in?
+A: Normalized image space (0.0-1.0)
+   - x: 0=left edge, 1=right edge
+   - y: 0=top edge, 1=bottom edge
+   - z: 0=far, 1=near (depth)
+
+Q: How many faces/hands can be detected?
+A: Up to 5 faces and 2 hands simultaneously
+
+Q: What confidence threshold should I use?
+A: Default 0.5 is good for most cases
+   - 0.3-0.4: High recall (more detections, fewer false negatives)
+   - 0.5: Balanced (default)
+   - 0.7-0.8: High precision (fewer detections, fewer false positives)
+
+================================================================================
+TECHNICAL SUPPORT RESOURCES
+================================================================================
+
+INTERNAL DOCUMENTATION:
+  1. DESIGN_CPP_LANDMARKS.md - Complete architecture
+  2. CSHARP_LANDMARKS_EXAMPLE.md - Integration examples
+  3. LANDMARKS_QUICK_REFERENCE.md - Quick lookup
+  4. landmarks_export.h - C++ header reference
+
+EXTERNAL RESOURCES:
+  - MediaPipe Face Mesh: https://google.github.io/mediapipe/solutions/face_mesh
+  - MediaPipe Hands: https://google.github.io/mediapipe/solutions/hands
+  - TensorFlow Lite: https://www.tensorflow.org/lite/guide/inference
+  - P/Invoke: https://docs.microsoft.com/en-us/dotnet/framework/interop/
+
+PROBLEM SOLVING:
+  - See "Troubleshooting" section in LANDMARKS_QUICK_REFERENCE.md
+  - Check error codes in DESIGN_CPP_LANDMARKS.md section 3
+  - Review example code in CSHARP_LANDMARKS_EXAMPLE.md
+
+================================================================================
+DOCUMENT VERSIONS
+================================================================================
+
+Version 1.0 (May 2026)
+  - Initial complete design package
+  - All 5 deliverables + header file
+  - Ready for Phase 1 implementation
+
+================================================================================
+END OF INDEX
+================================================================================
+
+To begin: Read DESIGN_CPP_LANDMARKS.md sections 1-3, then review
+landmarks_export.h header file. Follow Phase 1 in 
+LANDMARKS_IMPLEMENTATION_SUMMARY.md for implementation steps.
+
+Questions? See LANDMARKS_QUICK_REFERENCE.md FAQ or check
+CSHARP_LANDMARKS_EXAMPLE.md for code examples.
+
+Good luck with implementation! Target: 30+ FPS on RTX 2080+

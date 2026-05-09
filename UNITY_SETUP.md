@@ -54,7 +54,7 @@ Camera feed should appear on screen
 **From command line**:
 ```bash
 # Navigate to project
-cd projects/ai-girl/src/Kiosk
+cd projects/ai-kiosk/src/Kiosk
 
 # Initialize git (if needed)
 git init

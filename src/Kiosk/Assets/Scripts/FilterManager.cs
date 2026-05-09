@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.IO;
 
 /// <summary>
 /// Manages available filters and provides high-level filtering operations.
@@ -12,6 +13,15 @@ public class FilterManager : MonoBehaviour
         public string name;
         public string description;
         public Color accentColor = Color.white;
+    }
+
+    /// <summary>
+    /// Wrapper for JSON deserialization (JsonUtility requires root to be an object, not array).
+    /// </summary>
+    [System.Serializable]
+    private class FilterConfigWrapper
+    {
+        public FilterInfo[] filters;
     }
 
     [SerializeField] private FilterInfo[] availableFilters = new FilterInfo[]
@@ -38,6 +48,9 @@ public class FilterManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // Try to load filters from JSON; fall back to hard-coded array
+        LoadFiltersFromJson();
     }
 
     /// <summary>
@@ -126,5 +139,36 @@ public class FilterManager : MonoBehaviour
     private bool IsValidFilter(int filterId)
     {
         return filterId >= 0 && filterId < availableFilters.Length;
+    }
+
+    /// <summary>
+    /// Load filter configuration from JSON file.
+    /// Falls back to hard-coded array if file not found or parsing fails.
+    /// </summary>
+    private void LoadFiltersFromJson()
+    {
+        try
+        {
+            string configPath = Path.Combine(Application.streamingAssetsPath, "config", "filters.json");
+
+            if (File.Exists(configPath))
+            {
+                string json = File.ReadAllText(configPath);
+                FilterConfigWrapper wrapper = JsonUtility.FromJson<FilterConfigWrapper>(json);
+
+                if (wrapper?.filters != null && wrapper.filters.Length > 0)
+                {
+                    availableFilters = wrapper.filters;
+                    Debug.Log($"Loaded {availableFilters.Length} filters from JSON");
+                    return;
+                }
+            }
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogWarning($"Failed to load filters from JSON: {ex.Message}. Using hard-coded defaults.");
+        }
+
+        // Fall back to hard-coded filters (already set in editor)
     }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updated_at": "2026-05-09T01:12:13Z",
+  "updated_at": "2026-05-09T03:21:47Z",
   "tasks": [
     {
       "id": "sticker-research-best-practices",
@@ -105,6 +105,204 @@
       ],
       "created_at": "2026-05-09T01:12:13Z",
       "updated_at": "2026-05-09T01:12:13Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T09",
+      "description": "Core sticker data classes (Sticker, StickerPlacement, PlacementMode, FilterConfig)",
+      "status": "pending",
+      "priority": "critical",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/Core/Sticker.cs,src/Kiosk/Assets/Scripts/Stickers/Core/StickerPlacement.cs,src/Kiosk/Assets/Scripts/Stickers/Core/PlacementMode.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T10",
+      "description": "StickerLibrary (load registry, sprites, categorization)",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/Library/StickerLibrary.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T11",
+      "description": "StickerImagePool (reusable Image components, queue-based)",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/Utilities/StickerImagePool.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T12",
+      "description": "StickerManager (central hub, place/remove/move/scale, undo/redo)",
+      "status": "pending",
+      "priority": "critical",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/Core/StickerManager.cs,src/Kiosk/Assets/Scripts/Stickers/Utilities/StickerUndoStack.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T13",
+      "description": "StickerRenderer (render placements to canvas, coordinate transforms)",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/Rendering/StickerRenderer.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T14",
+      "description": "StickerAnimations (StickerTween, SpriteAnimator, StickerParticleEffect)",
+      "status": "pending",
+      "priority": "medium",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/Animation/StickerTween.cs,src/Kiosk/Assets/Scripts/Stickers/Animation/SpriteAnimator.cs,src/Kiosk/Assets/Scripts/Stickers/Animation/StickerParticleEffect.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T15",
+      "description": "StickerPickerUI (grid, category tabs, multi-select, confirm)",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/UI/StickerPickerUI.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T16",
+      "description": "StickerInputHandler (drag/drop, pinch-zoom, keyboard)",
+      "status": "pending",
+      "priority": "high",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/Input/StickerInputHandler.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
+      "claimed_at": null,
+      "completed_at": null,
+      "metadata": {
+        "retry_count": 0,
+        "max_retries": 0
+      }
+    },
+    {
+      "id": "T17",
+      "description": "StickerTextureAtlas (atlas lookup, BuildAtlas, UV rects)",
+      "status": "pending",
+      "priority": "medium",
+      "type": "implementation",
+      "assigned_to": null,
+      "files": [
+        "src/Kiosk/Assets/Scripts/Stickers/Rendering/StickerTextureAtlas.cs"
+      ],
+      "depends_on": [
+        ""
+      ],
+      "created_at": "2026-05-09T03:21:47Z",
+      "updated_at": "2026-05-09T03:21:47Z",
       "claimed_at": null,
       "completed_at": null,
       "metadata": {
